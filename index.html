@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okunnuwa Joshua Godwin | SOC Analyst</title>
+<meta name="description" content="Okunnuwa Joshua Godwin is a SOC Analyst focused on detection engineering, threat hunting and purple teaming across Splunk, Elastic and Wazuh.">
+<meta name="author" content="Okunnuwa Joshua Godwin">
+<meta property="og:title" content="Okunnuwa Joshua Godwin | SOC Analyst">
+<meta property="og:description" content="Active Directory attack and defense labs, Sigma detections validated with live alerts, and purple team automation.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/profile.jpg">
+<meta name="theme-color" content="#0F1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1115'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23A5B4FC'%3EJG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1115;
+  --panel:#161A21;
+  --ink:#E7E9EE;
+  --text:#A3ABB8;
+  --muted:#6F7887;
+  --line:#232934;
+  --accent:#A5B4FC;
+  --accent-bg:rgba(165,180,252,.10);
+  --ok:#86EFAC;
+  --gap:#FCA5A5;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:#3B4370;color:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+b,strong{color:var(--ink);font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:12px;background:var(--accent);color:#0F1115;padding:8px 14px;border-radius:6px;z-index:99;font-weight:600}
+.skip:focus{left:12px}
+.spot{pointer-events:none;position:fixed;inset:0;z-index:0;transition:background .3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.shell{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 24px}
+@media(min-width:1024px){.shell{display:flex;gap:64px;padding:0 64px}}
+
+/* Left column */
+.side{padding-top:64px}
+@media(min-width:1024px){.side{position:sticky;top:0;height:100vh;width:46%;display:flex;flex-direction:column;justify-content:space-between;padding:96px 0}}
+.photo{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--line);margin-bottom:22px}
+.side h1{font-size:clamp(36px,4.4vw,50px);line-height:1.08;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.side h2{font-size:20px;font-weight:500;color:var(--ink);margin-top:12px}
+.side .tagline{max-width:340px;margin-top:16px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13.5px;color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.toc{display:none;margin-top:56px;list-style:none}
+@media(min-width:1024px){.toc{display:block}}
+.toc a{display:flex;align-items:center;gap:16px;padding:10px 0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.toc a::before{content:"";height:1px;width:32px;background:var(--muted);transition:all .2s}
+.toc a:hover,.toc a.active{color:var(--ink)}
+.toc a:hover::before,.toc a.active::before{width:64px;background:var(--ink)}
+.social{display:flex;align-items:center;gap:20px;margin-top:32px;flex-wrap:wrap}
+.social a{color:var(--muted);transition:color .2s}
+.social a:hover{color:var(--ink)}
+.social svg{width:22px;height:22px}
+.cv-btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--bg)!important;background:var(--accent);padding:9px 16px;border-radius:8px}
+.cv-btn:hover{background:#C7D2FE}
+
+/* Right column */
+main{padding:64px 0 80px}
+@media(min-width:1024px){main{width:54%;padding:96px 0}}
+section{margin-bottom:96px;scroll-margin-top:96px}
+.sec-label{position:sticky;top:0;z-index:5;margin:0 -24px 20px;padding:18px 24px;background:rgba(15,17,21,.85);backdrop-filter:blur(8px);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+@media(min-width:1024px){.sec-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+#about p{margin-bottom:16px}
+
+/* Entry cards */
+.list{list-style:none;display:grid;gap:12px}
+.item{position:relative;display:grid;gap:8px;padding:20px;margin:0 -20px;border-radius:10px;transition:background .2s,box-shadow .2s}
+@media(min-width:640px){.item{grid-template-columns:150px 1fr;gap:24px}}
+@media(min-width:1024px){
+  .list:hover .item{opacity:.5}
+  .list:hover .item:hover{opacity:1}
+  .item:hover{background:rgba(255,255,255,.025);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+}
+.item{transition:opacity .2s,background .2s}
+.when{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.item h3{font-size:16px;font-weight:500;color:var(--ink);line-height:1.4}
+.item h3 .co{color:var(--text)}
+.item:hover h3,.item:focus-within h3{color:var(--accent)}
+.item p,.item li{font-size:14.5px}
+.item ul{padding-left:16px;margin-top:6px}
+.item li{margin-bottom:5px}
+.arrow{display:inline-block;width:14px;height:14px;margin-left:4px;vertical-align:-1px;transition:transform .2s}
+.item:hover .arrow{transform:translate(3px,-3px)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;list-style:none;padding-left:0!important}
+.pills li{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-bg);padding:4px 11px;border-radius:999px;margin:0;line-height:1.5}
+.cover{position:absolute;inset:0;z-index:2;border-radius:10px;background:none;border:0;cursor:pointer}
+.thumb{border:2px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:#0B0D11;order:2}
+@media(min-width:640px){.thumb{order:0;margin-top:4px}}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.item:hover .thumb{border-color:#3A4152}
+.metric{display:inline-block;margin-top:10px;font-size:13px;color:var(--ink);border-left:2px solid var(--accent);padding-left:10px}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:28px;font-weight:600;color:var(--ink)}
+.more:hover{color:var(--accent)}
+.more:hover .arrow{transform:translateX(4px)}
+
+/* Certs */
+.certs{display:grid;gap:12px}
+@media(min-width:640px){.certs{grid-template-columns:1fr 1fr}}
+.cert{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.cert small{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+.cert small.prog{color:#FCD34D}
+.cert h3{font-size:15.5px;color:var(--ink);font-weight:500;margin-top:4px}
+.cert p{font-size:13.5px;color:var(--muted)}
+
+/* Skills */
+.skills{display:grid;gap:22px}
+.skills h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.skills .pills{margin-top:0}
+
+/* Contact */
+.contact p{margin-bottom:22px}
+.contact-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn-line{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:8px;font-size:14.5px;font-weight:500}
+.btn-line:hover{border-color:var(--accent);color:var(--accent)}
+footer.note{font-size:13.5px;color:var(--muted);max-width:440px}
+
+/* Dialog */
+dialog{margin:auto;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:14px;padding:0;max-width:820px;width:calc(100% - 24px);max-height:calc(100vh - 40px)}
+dialog::backdrop{background:rgba(5,6,9,.75);backdrop-filter:blur(3px)}
+.dh{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.dh h3{font-size:18px;color:var(--ink);font-weight:600}
+.x{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.x:hover{border-color:var(--accent);color:var(--accent)}
+.db{padding:22px}
+.db figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.db figcaption{font-size:12.5px;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line)}
+.db h4{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:22px 0 8px}
+.db p,.db li{font-size:15px}
+.db ul{padding-left:20px}.db li{margin-bottom:6px}
+.db b{color:var(--ink)}
+.db code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--ink);background:#0F1115;padding:1px 5px;border-radius:4px}
+.tbl{overflow-x:auto}
+table.res{width:100%;border-collapse:collapse;font-size:14px}
+table.res th,table.res td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+table.res th{color:var(--ink);font-weight:600}
+.ok{color:var(--ok)}.gap{color:var(--gap)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="shell">
+  <header class="side">
+    <div>
+      <img class="photo" src="images/profile.jpg" alt="Okunnuwa Joshua Godwin" width="92" height="92">
+      <h1>Okunnuwa Joshua Godwin</h1>
+      <h2>SOC Analyst &middot; Detection Engineering</h2>
+      <p class="tagline">I attack my own Active Directory lab, hunt every technique in the SIEM, and ship detections that are proven by live alerts.</p>
+      <span class="status"><i></i>Open to SOC and detection roles</span>
+      <nav aria-label="In-page">
+        <ul class="toc">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="social">
+      <a class="cv-btn" href="Okunnuwa-Joshua-Godwin-CV.pdf" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Resume</a>
+      <a href="https://github.com/joshuagodwin7929" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/okunnuwa-joshua-godwin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="mailto:okunnuwajoshuagodwin@outlook.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    </div>
+  </header>
+
+  <main id="content">
+    <section id="about" aria-label="About">
+      <h2 class="sec-label">About</h2>
+      <p>I am a <b>SOC analyst</b> based in Abuja, Nigeria. For a year at <b>NeoCloud Technology Limited</b> I investigated and escalated security events in Splunk every day, wrote detection rules the team used, and helped train new analysts.</p>
+      <p>Outside of work I run a full <b>Active Directory attack and defense lab</b>: a Windows Server 2022 domain controller, a Windows 10 endpoint, Kali Linux, MITRE Caldera, and both <b>Elastic</b> and <b>Wazuh</b>. I run real attacks against it, from password spraying and Kerberoasting through DCSync and Golden Tickets, then hunt for each one and turn what I find into detection rules.</p>
+      <p>My rule for every project is <b>log first, attack second, hunt third, then formalize</b>. I also publish what went wrong. In one project I found that detections I had reported as working had never actually alerted, traced six root causes, fixed them, and published the correction. That habit of checking my own work is what I bring to a security team.</p>
+    </section>
+
+    <section id="experience" aria-label="Experience">
+      <h2 class="sec-label">Experience</h2>
+      <ol class="list">
+        <li class="item">
+          <div class="when">Jun 2025 &ndash; Jun 2026</div>
+          <div>
+            <h3>SOC Analyst L1 <span class="co">&middot; NeoCloud Technology Limited</span></h3>
+            <ul>
+              <li>Investigated, triaged and escalated <b>5 to 10 security events per day</b> in Splunk, escalating confirmed incidents to L2 within defined procedures and SLAs.</li>
+              <li>Wrote <b>2 detection rules</b> for the company to detect and remediate threats identified during investigations.</li>
+              <li>Used SPL across endpoint, server, firewall and authentication logs to separate true positives from false positives.</li>
+              <li>Trained and supported newly hired analysts on investigation steps and difficult SOC concepts.</li>
+              <li>Documented incidents and shift handovers, and worked with L2 and IT operations on alert tuning.</li>
+            </ul>
+            <ul class="pills"><li>Splunk</li><li>SPL</li><li>Alert Triage</li><li>Incident Escalation</li><li>Detection Rules</li></ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="when">2026 &ndash; Present</div>
+          <div>
+            <h3>Security Lab Engineer <span class="co">&middot; Independent Portfolio</span></h3>
+            <p>Designed and run a multi-VM Active Directory lab with Elastic, Wazuh, MITRE Caldera and BloodHound CE. Simulated a full attack chain from LLMNR poisoning to a Golden Ticket, wrote six Sigma detections and Wazuh correlation rules, and validated four with live alerts from automated Caldera attacks.</p>
+            <ul class="pills"><li>Elastic</li><li>Wazuh</li><li>Sigma</li><li>MITRE Caldera</li><li>Active Directory</li></ul>
+          </div>
+        </li>
+      </ol>
+      <a class="more" href="Okunnuwa-Joshua-Godwin-CV.pdf" target="_blank" rel="noopener">View full resume
+        <svg class="arrow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.64l-4.22-4.22a.75.75 0 1 1 1.06-1.06l5.5 5.5a.75.75 0 0 1 0 1.06l-5.5 5.5a.75.75 0 1 1-1.06-1.06l4.22-4.22H3.75A.75.75 0 0 1 3 10z"/></svg></a>
+    </section>
+
+    <section id="projects" aria-label="Projects">
+      <h2 class="sec-label">Projects</h2>
+      <ul class="list" id="plist"></ul>
+      <a class="more" href="https://github.com/joshuagodwin7929?tab=repositories" target="_blank" rel="noopener">View all repositories on GitHub
+        <svg class="arrow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.64l-4.22-4.22a.75.75 0 1 1 1.06-1.06l5.5 5.5a.75.75 0 0 1 0 1.06l-5.5 5.5a.75.75 0 1 1-1.06-1.06l4.22-4.22H3.75A.75.75 0 0 1 3 10z"/></svg></a>
+    </section>
+
+    <section id="skills" aria-label="Skills">
+      <h2 class="sec-label">Skills</h2>
+      <div class="skills" id="skills-grid"></div>
+    </section>
+
+    <section id="certifications" aria-label="Certifications">
+      <h2 class="sec-label">Certifications and Education</h2>
+      <div class="certs">
+        <div class="cert"><small>Certified</small><h3>CompTIA Security+</h3><p>CompTIA</p></div>
+        <div class="cert"><small>Certified</small><h3>Certified in Cybersecurity (CC)</h3><p>ISC2</p></div>
+        <div class="cert"><small class="prog">In progress</small><h3>CompTIA CySA+</h3><p>Cybersecurity Analyst</p></div>
+        <div class="cert"><small class="prog">Now building</small><h3>AWS Cloud Detection Lab</h3><p>CloudTrail and GuardDuty</p></div>
+        <div class="cert"><small style="color:var(--accent)">Education</small><h3>BSc Physiology</h3><p>Ambrose Alli University, 2024</p></div>
+        <div class="cert"><small style="color:var(--accent)">Education</small><h3>ND Electrical/Electronic Engineering</h3><p>Delta State Polytechnic, Otefe-Oghara, 2014</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-label="Contact">
+      <h2 class="sec-label">Contact</h2>
+      <p>I am open to <b>SOC Analyst, Detection Engineer and Threat Hunter</b> roles, remote or hybrid. The fastest way to reach me is email or LinkedIn.</p>
+      <div class="contact-row">
+        <a class="btn-line" href="mailto:okunnuwajoshuagodwin@outlook.com">okunnuwajoshuagodwin@outlook.com</a>
+        <a class="btn-line" href="https://www.linkedin.com/in/okunnuwa-joshua-godwin" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-line" href="https://github.com/joshuagodwin7929" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <footer class="note">&copy; <span id="yr">2026</span> Okunnuwa Joshua Godwin. Every project on this page links to its public repository with full evidence and write-ups.</footer>
+  </main>
+</div>
+
+<dialog id="case" aria-labelledby="case-title">
+  <div class="dh"><h3 id="case-title"></h3><button class="x" aria-label="Close">&times;</button></div>
+  <div class="db" id="case-body"></div>
+</dialog>
+
+<script>
+{
+const GH = "https://github.com/joshuagodwin7929/";
+const projects = [
+{
+  id:"ad", cat:["ad"], featured:true,
+  tag:"Flagship Project &middot; Active Directory",
+  title:"Active Directory Attack and Defense Lab",
+  img:"images/ad-golden-ticket.jpg",
+  alt:"Terminal showing full access to domain controller shares using a forged Golden Ticket",
+  summary:"I built an Active Directory domain and an Elastic SIEM to watch it, then ran a full attack chain from LLMNR poisoning to a Golden Ticket, hunting for every step in Kibana.",
+  result:"Found that the Golden Ticket chain left a single normal-looking logon event, then closed the DCSync gap with new auditing and a live alert rule.",
+  tags:["Windows Server 2022","Elastic Stack 8.12","Sysmon","BloodHound CE","Impacket","Kibana"],
+  repo:"AD-Attack-Defense-Lab",
+  body:`
+  <h4>Objective</h4>
+  <p>Understand exactly what a defender can and cannot see when an internal attacker moves from a single workstation to full domain control.</p>
+  <h4>What I built</h4>
+  <ul>
+    <li>A Windows Server 2022 domain controller and a domain-joined Windows 10 client, with DNS, DHCP, Group Policy and AD Certificate Services.</li>
+    <li>An Elastic Stack in Docker Compose with TLS, fed by Sysmon and Winlogbeat, plus PowerShell logging and Advanced Audit Policy deployed by GPO.</li>
+  </ul>
+  <h4>Attack chain</h4>
+  <table class="res">
+    <tr><th>Phase</th><th>Techniques</th></tr>
+    <tr><td>1. Credential access</td><td>LLMNR poisoning, password spraying, Kerberoasting, AS-REP Roasting</td></tr>
+    <tr><td>2. Attack path mapping</td><td>SharpHound and BloodHound CE, Cypher shortest-path queries</td></tr>
+    <tr><td>3. Lateral movement</td><td>GPO misconfiguration, SMB, atexec execution as SYSTEM</td></tr>
+    <tr><td>4. Persistence</td><td>LSASS credential dump, DCSync via Pass-the-Hash, Golden Ticket</td></tr>
+  </table>
+  <h4>Key findings</h4>
+  <ul>
+    <li><b>The Golden Ticket was nearly invisible.</b> The whole chain left one 4624 network logon with no matching 4768, which looks the same as a normal admin logon.</li>
+    <li><b>DCSync produced zero events</b> because Directory Service Access auditing was off. I enabled it, added a SACL on the domain root and built a Kibana rule that now alerts on replication rights abuse.</li>
+    <li><b>Audit policy was silently overridden.</b> Account lockout events were missing because legacy audit policy overrode Advanced Audit Policy. I traced it with <code>auditpol</code> and fixed it.</li>
+    <li>Forging the Golden Ticket took three attempts on a patched Server 2022 domain, because of PAC validation (CVE-2021-42287) and an AES-only Kerberos policy.</li>
+  </ul>
+  <h4>Recommendations delivered</h4>
+  <ul>
+    <li>Enable 4662 auditing with replication GUID filters and alert on non-DC replication.</li>
+    <li>Add network-layer detection, since host logs alone cannot reliably catch Golden Tickets.</li>
+    <li>Rotate the krbtgt password twice and keep AES-only Kerberos enforced.</li>
+  </ul>`
+},
+{
+  id:"purple", cat:["detection","ad"],
+  tag:"Purple Teaming",
+  title:"Purple Team Automation with MITRE Caldera",
+  img:"images/purple-team-rules.jpg",
+  alt:"Kibana Rules page showing four detection rules enabled and succeeding",
+  summary:"I automated a four-step AD credential-access chain in Caldera and checked whether my detections raised real alerts in Elastic.",
+  result:"4 of 4 techniques alerted after I found and fixed six separate root causes that had stopped the rules from firing.",
+  tags:["MITRE Caldera","Elastic","Impacket","Kerbrute","ATT&CK Navigator"],
+  repo:"Purple-Team-Automation",
+  body:`
+  <figure><img src="images/caldera-operation.jpg" alt="Caldera operation showing all four abilities completed successfully" loading="lazy"><figcaption>Caldera operation: password spray, Kerberoasting, AS-REP Roasting and DCSync all completed.</figcaption></figure>
+  <h4>Objective</h4>
+  <p>Prove that each detection fires on a real, repeatable attack, not just that the attack's events reach the SIEM.</p>
+  <h4>What I built</h4>
+  <ul>
+    <li>A dedicated Caldera v5 server in Docker, plus four custom abilities built around Impacket and Kerbrute, because the stock abilities were Windows-only.</li>
+    <li>An adversary profile that chains Password Spray, Kerberoasting, AS-REP Roasting and DCSync, run from a Sandcat agent on Kali.</li>
+  </ul>
+  <h4>Results</h4>
+  <table class="res">
+    <tr><th>Technique</th><th>ATT&amp;CK</th><th>Status</th></tr>
+    <tr><td>Password Spraying</td><td>T1110.003</td><td class="ok">Alert</td></tr>
+    <tr><td>Kerberoasting</td><td>T1558.003</td><td class="ok">Alert</td></tr>
+    <tr><td>AS-REP Roasting</td><td>T1558.004</td><td class="ok">Alert (tuned)</td></tr>
+    <tr><td>DCSync</td><td>T1003.006</td><td class="ok">Alert</td></tr>
+    <tr><td>LLMNR/NBT-NS Poisoning</td><td>T1557.001</td><td class="gap">Known gap</td></tr>
+  </table>
+  <h4>What I got wrong first, and fixed</h4>
+  <p>My first write-up said all rules fired. When I checked Kibana's Rules page, only one rule had ever been deployed, and it had raised zero alerts. I published the correction and traced six causes, including:</p>
+  <ul>
+    <li>A wildcard query on a tokenized <code>message</code> field that could never match a hyphenated GUID.</li>
+    <li>Events arriving 35 minutes late, outside the rule's 5-minute window, and duplicate events from two Winlogbeat copies.</li>
+    <li>A password spray rule grouping on a field that is always empty on 4771 events.</li>
+  </ul>
+  <p>The lesson: a detection is not done until it raises an alert on a real attack.</p>`
+},
+{
+  id:"de", cat:["detection"],
+  tag:"Detection Engineering",
+  title:"Detection-as-Code: Sigma Rules for AD Attacks",
+  img:"images/detection-alerts.jpg",
+  alt:"Kibana rule execution log showing Kerberoasting and AS-REP Roasting alerts",
+  summary:"Six vendor-neutral Sigma rules, each born from a hunt query I validated in my own lab, compiled to Elastic and checked on every push with CI.",
+  result:"Tuned against deliberate false positives using named, dated allow-lists, and versioned with a changelog.",
+  tags:["Sigma","pySigma","KQL","GitHub Actions","MITRE ATT&CK"],
+  repo:"Detection-Engineering",
+  body:`
+  <h4>Objective</h4>
+  <p>Turn ad hoc hunt queries into maintainable, version-controlled detections that any team could review and deploy.</p>
+  <h4>Rule set</h4>
+  <table class="res">
+    <tr><th>Rule</th><th>ATT&amp;CK</th><th>Data source</th></tr>
+    <tr><td>Kerberoasting (RC4 TGS request)</td><td>T1558.003</td><td>4769</td></tr>
+    <tr><td>AS-REP Roasting (no pre-auth)</td><td>T1558.004</td><td>4768</td></tr>
+    <tr><td>Password spraying</td><td>T1110.003</td><td>4625, 4771</td></tr>
+    <tr><td>DCSync replication abuse</td><td>T1003.006</td><td>4662</td></tr>
+    <tr><td>Account lockout burst</td><td>T1110.003</td><td>4740</td></tr>
+    <tr><td>atexec lateral movement</td><td>T1053.002, T1569.002</td><td>Sysmon 1</td></tr>
+  </table>
+  <h4>Engineering details</h4>
+  <ul>
+    <li>Compiled with sigma-cli and the Elasticsearch backend. Correlation rules the backend cannot convert ship as native Kibana threshold rules.</li>
+    <li>Found and documented two field mis-mappings in the ECS pipeline by checking against fields validated live in the lab.</li>
+    <li>Ran two false-positive exercises (an RC4-only service account and a legitimate AD sync account) and resolved them with explicit allow-lists, not broad exclusions.</li>
+    <li>A GitHub Actions workflow validates every rule on each push.</li>
+  </ul>`
+},
+{
+  id:"wazuh", cat:["detection","ad"],
+  tag:"SIEM Engineering",
+  title:"Wazuh SIEM Build, Hardening and Detection",
+  img:"images/wazuh-spray-fix.jpg",
+  alt:"Wazuh Threat Hunting view showing rule 100105 password spray alerts",
+  summary:"A Wazuh deployment across the AD lab with File Integrity Monitoring, custom Kerberos attack rules, Active Response and CIS hardening, validated with Caldera.",
+  result:"A Caldera run exposed a Kerberos password spray blind spot. New rules 100104 and 100105 closed it on the same attack.",
+  tags:["Wazuh 4.14","Active Response","FIM","CIS Benchmark","Caldera"],
+  repo:"Wazuh-SIEM-Lab",
+  body:`
+  <h4>Objective</h4>
+  <p>Build a second SIEM from scratch and compare it against my Elastic lab under the same attacks.</p>
+  <h4>Milestones</h4>
+  <ul>
+    <li><b>File Integrity Monitoring</b> with whodata, so file events show the real user, not just SYSTEM.</li>
+    <li><b>Custom rules</b> for AS-REP Roasting, Kerberoasting and DCSync, replacing a generic catch-all alert with clear, attributed detections.</li>
+    <li><b>Active Response</b> that automatically blocks a password spraying IP at the Windows Firewall, confirmed by 100% packet loss from the attacker.</li>
+    <li><b>CIS hardening</b> on the domain controller via Group Policy, plus vulnerability detection that flagged an end-of-support Windows 10 build.</li>
+  </ul>
+  <h4>The gap I found</h4>
+  <p>Kerbrute sprays over Kerberos and produces event 4771, never the NTLM event 4625 that the stock rule watches. The spray rule could not fire. I confirmed the cause from the rule definition, wrote a Kerberos-side base rule and a correlation rule (5+ failures from one IP in 60 seconds), and re-ran the identical attack: 15 base hits and 3 correlated alerts.</p>
+  <p>I also caught a self-inflicted problem: an earlier Active Response rule was still blocking my own attack box, which explained Caldera timeouts.</p>`
+},
+{
+  id:"nf", cat:["ir"],
+  tag:"Network Forensics",
+  title:"Network Intrusion Analysis: Natureforce",
+  img:"images/natureforce-virustotal.jpg",
+  alt:"VirusTotal result showing 45 of 70 engines flagging the downloaded executable",
+  summary:"From two SOC alerts and one packet capture, I identified the infected host and user, extracted the malware, and measured the follow-on session.",
+  result:"Caught a one-digit discrepancy between the alert IP and the real C2 address, and treated it as a finding instead of an assumption.",
+  tags:["Wireshark","tshark","VirusTotal","Suricata","IOC analysis"],
+  repo:"Network-Intrusion-Analysis-Natureforce",
+  body:`
+  <h4>Objective</h4>
+  <p>Answer the core SOC questions from raw traffic: which host, which user, what was downloaded, and what happened next.</p>
+  <h4>Findings</h4>
+  <table class="res">
+    <tr><th>Question</th><th>Answer</th></tr>
+    <tr><td>Infected host</td><td>10.10.1.128 (DESKTOP-4VGYQX7)</td></tr>
+    <tr><td>User account</td><td>NATUREFORCE\\bdiaz, from Kerberos traffic</td></tr>
+    <tr><td>Payload</td><td>runner_ilove.exe, flagged by 45 of 70 engines</td></tr>
+    <tr><td>Follow-on activity</td><td>Non-TLS session on port 443 carrying about 14 MB, still open after 37 minutes</td></tr>
+  </table>
+  <h4>Approach</h4>
+  <ul>
+    <li>Built a timeline from DHCP, Kerberos and HTTP frames, then exported the executable and hashed it.</li>
+    <li>Noticed the alert named an IP that never appears in the capture. The real destination differed by one digit, which I documented rather than assumed.</li>
+    <li>Wrote down clearly what the capture cannot prove, and drafted Suricata detections from the observed traffic.</li>
+  </ul>`
+},
+{
+  id:"phish", cat:["ir","detection"],
+  tag:"Email Threat Analysis",
+  title:"Phishing Email Analysis",
+  img:"images/phishing-headers.jpg",
+  alt:"Terminal output of a phishing email's Received header chain",
+  summary:"Real phishing samples taken from raw headers through infrastructure lookups to IOCs, ATT&CK mapping and Sigma rules.",
+  result:"A repeatable case workflow with my own tooling for new cases, defanging indicators and verifying hashes.",
+  tags:["Email headers","SPF/DKIM/DMARC","WHOIS and DNS","Sigma","ATT&CK"],
+  repo:"phishing-email-analysis",
+  body:`
+  <h4>Objective</h4>
+  <p>Practise the full phishing triage workflow a SOC analyst runs, on real samples, with a report a reviewer can verify.</p>
+  <h4>Case 001</h4>
+  <p>A fake Microsoft sign-in alert with no login page. Every button opens an email to the attacker's Gmail address, so the goal is to collect information through replies rather than steal a password on a fake site.</p>
+  <h4>Workflow</h4>
+  <ul>
+    <li>Sample hashing, then header analysis of the Received chain and SPF, DKIM and DMARC results.</li>
+    <li>Body analysis of links, tracking pixels and mailto anchors.</li>
+    <li>Infrastructure lookups with WHOIS and DNS, plus sandbox and VirusTotal checks.</li>
+    <li>Defanged IOCs, an ATT&amp;CK mapping checked against attack.mitre.org, and Sigma rules.</li>
+  </ul>
+  <h4>Handling rules</h4>
+  <p>Every sample is analysed in an isolated VM and read as text only. Observations, conclusions and assumptions are kept apart in the report, and the limits of the analysis are stated plainly.</p>`
+},
+{
+  id:"gophish", cat:["detection"],
+  tag:"Adversary Simulation",
+  title:"Phishing Simulation Lab with Gophish",
+  img:"images/phishing-lab.svg",
+  alt:"Architecture of the Gophish lab with MailHog and Mailtrap delivery paths",
+  summary:"A self-hosted Gophish lab in Docker that gives me a controlled initial-access vector to run campaigns and test detection coverage against.",
+  result:"Two delivery paths: fully local with MailHog, or real SMTP into a sandboxed Mailtrap inbox, so nothing ever reaches a real mailbox.",
+  tags:["Gophish","Docker Compose","MailHog","Mailtrap","SMTP"],
+  repo:"phishing-lab",
+  body:`
+  <h4>Objective</h4>
+  <p>Have a repeatable, documented phishing vector that I can run against my own lab to test how initial access shows up in the logs.</p>
+  <h4>What I built</h4>
+  <ul>
+    <li>Gophish and MailHog running together in Docker Compose, with the real configuration, databases and certificates kept out of git.</li>
+    <li>A MailHog sending profile for safe local iteration on templates and landing pages.</li>
+    <li>A Mailtrap sending profile for a real SMTP handshake into a sandboxed inbox.</li>
+    <li>Setup, troubleshooting and sending-profile guides based on the real issues I hit.</li>
+  </ul>
+  <h4>Scope</h4>
+  <p>Authorised use only. The lab targets infrastructure and test inboxes I own and is not configured to email real people.</p>`
+}
+];
+const skills = [
+  {t:"SIEM and Log Analysis", items:["Splunk (SPL)","Elastic and Kibana (KQL)","Wazuh","Windows Event Logs","Sysmon","Winlogbeat"]},
+  {t:"Detection Engineering", items:["Sigma","pySigma","Wazuh rules","Kibana alerting","False-positive tuning","MITRE ATT&CK","Detection-as-code CI"]},
+  {t:"Offensive Simulation", items:["MITRE Caldera","Impacket","BloodHound CE","NetExec","Kerbrute","Responder"]},
+  {t:"Active Directory", items:["Windows Server 2022","Group Policy","Advanced Audit Policy","Kerberos","CIS hardening"]},
+  {t:"Network and Email", items:["Wireshark","tshark","Suricata","Email headers","SPF / DKIM / DMARC","VirusTotal"]},
+  {t:"Platforms", items:["Linux (Ubuntu, Kali)","Docker","VMware","Git and GitHub Actions","PowerShell","AWS CloudTrail and GuardDuty"]}
+];
+const arrow = '<svg class="arrow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06z"/></svg>';
+
+document.getElementById("plist").innerHTML = projects.map(p => `
+  <li class="item">
+    <div class="thumb"><img src="${p.img}" alt="${p.alt}" loading="lazy"></div>
+    <div>
+      <h3>${p.title}${arrow}</h3>
+      <p>${p.summary}</p>
+      <span class="metric">${p.result}</span>
+      <ul class="pills">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
+    </div>
+    <button class="cover" data-open="${p.id}" aria-label="Read case study: ${p.title.replace(/<[^>]+>/g,"")}"></button>
+  </li>`).join("");
+
+document.getElementById("skills-grid").innerHTML = skills.map(s => `
+  <div><h3>${s.t}</h3><ul class="pills">${s.items.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+const dlg = document.getElementById("case");
+let last = null;
+document.getElementById("plist").addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  const p = projects.find(x => x.id === b.dataset.open); last = b;
+  document.getElementById("case-title").innerHTML = p.title;
+  const fig = p.body.trim().startsWith("<figure") ? "" : `<figure><img src="${p.img}" alt="${p.alt}"><figcaption>Evidence from the project repository.</figcaption></figure>`;
+  const body = p.body.replace(/<table class="res">/g,'<div class="tbl"><table class="res">').replace(/<\/table>/g,'</table></div>');
+  document.getElementById("case-body").innerHTML = fig + body +
+    `<h4>Tools</h4><ul class="pills">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
+     <div class="dl"><a class="cv-btn" href="${GH + p.repo}" target="_blank" rel="noopener">Open repository and evidence</a>
+     ${p.extra ? `<a class="btn-line" href="${GH + p.extra.repo}" target="_blank" rel="noopener">${p.extra.label}</a>` : ""}</div>`;
+  dlg.showModal(); document.getElementById("case-body").scrollTop = 0; dlg.scrollTop = 0;
+});
+dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => last && last.focus());
+
+// Cursor spotlight
+const spot = document.getElementById("spot");
+const fine = window.matchMedia("(pointer:fine)").matches;
+if (fine) window.addEventListener("pointermove", e => {
+  spot.style.background = `radial-gradient(600px at ${e.clientX}px ${e.clientY}px, rgba(129,140,248,.09), transparent 80%)`;
+});
+
+// Active section in the side nav
+const links = [...document.querySelectorAll(".toc a")];
+const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+const setActive = () => {
+  let i = 0; const y = window.innerHeight * 0.35;
+  secs.forEach((s, k) => { if (s.getBoundingClientRect().top <= y) i = k; });
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) i = secs.length - 1;
+  links.forEach((a, k) => a.classList.toggle("active", k === i));
+};
+window.addEventListener("scroll", setActive, {passive:true}); setActive();
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
