@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private demo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:1.5rem;background:#17312b;color:#f3f1e6;font:17px/1.5 system-ui,sans-serif}
+form{width:min(400px,100%)}h1{font:400 2.1rem/1.15 Georgia,serif;margin:0 0 .6rem}p{margin:0 0 1.4rem;color:#b9cdc3}
+label{display:block;font-weight:600;margin-bottom:.4rem}input,button{width:100%;font:inherit;min-height:50px;border-radius:10px;border:0;padding:.6rem .9rem}
+input{background:#0f221e;color:#f3f1e6;border:1px solid #3b6257}button{margin-top:.8rem;background:#f3f1e6;color:#10231f;font-weight:700;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #8cc0ee;outline-offset:2px}#msg{color:#ffb3a7;font-weight:600;margin:.9rem 0 0;min-height:1.5em}
+</style>
+</head>
+<body>
+<form id="f"><h1>This demo is private</h1><p>Enter the password you were given to open it.</p>
+<label for="p">Password</label><input id="p" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<button id="b">Open the demo</button><p id="msg" role="alert"></p></form>
+<script src="gate.js"></script>
+</body>
+</html>
